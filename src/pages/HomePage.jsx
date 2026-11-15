@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef  } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Sparkles, CheckCircle2 } from 'lucide-react';
 import TechGraphic from '../components/ui/TechGraphic';
@@ -15,13 +15,22 @@ import HeroOrbitVisual from '../components/ui/HeroOrbitVisual';
 import Hero from '../components/layout/Hero';
 import GrowthArchitecture from '../components/layout/GrowthArchitecture';
 import GoalMatcher from '../components/layout/GoalMatcher';
+import Testimonials from '../components/ui/Testimonials';
+import HomePackagesSection from '../components/ui/HomePackagesSection';
+import HomeProjectPackagesSection from '../components/ui/HomeProjectPackagesSection';
+import SiteBackground from '../components/background/SiteBackground';
+import useGlassSurfaces from '../components/background/UseGlassSurfaces';
+import '../components/background/homeGlass.css';
+
 
 export default function HomePage() {
+  const pageRef = useRef(null);
+useGlassSurfaces(pageRef);
   const [activeModalProject, setActiveModalProject] = useState(null);
 
   // Take first 2 projects for the Selected Work section
   const selectedProjects = portfolioData.slice(0, 2);
-
+  
   // Scroll-reveal IntersectionObserver
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -41,7 +50,9 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="bg-white">
+    <>
+    <SiteBackground />
+        <div ref={pageRef} className="relative isolate">
       <style>{`
         /* ── Scroll-reveal ── */
         .reveal-section {
@@ -276,57 +287,9 @@ export default function HomePage() {
       {/* 3. SELECTED WORK */}
       <PortfolioPreview />
       <GoalMatcher/>
-
+      <HomeProjectPackagesSection/>
       {/* 4. WAYS TO WORK TOGETHER */}
-      <section className="ways-bg py-20 sm:py-28 border-b border-zinc-900 reveal-section">
-        <div className="ways-orb-left" aria-hidden="true" />
-        <div className="ways-orb-right" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-            {/* Left Content */}
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-mono font-semibold tracking-wider text-orange-500 uppercase block">
-                WAYS TO WORK TOGETHER
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-                Support shaped around your needs.
-              </h2>
-              <p className="text-base text-zinc-400 leading-relaxed">
-                Explore package categories and request a tailored quote. Scope and availability can be discussed together.
-              </p>
-              <div>
-                <Button to="/packages" variant="primary" size="md">
-                  <span>Explore Packages</span>
-                </Button>
-              </div>
-            </div>
-
-            {/* Right Package Preview Card */}
-            <div className="lg:col-span-6">
-              <div className="ways-package-card p-8 sm:p-10 rounded-xl">
-                <span className="text-xs font-mono font-semibold tracking-wider text-zinc-500 uppercase block mb-3">
-                  PACKAGE PREVIEW
-                </span>
-                <h3 className="text-2xl font-bold text-white mb-3">
-                  Content Creation
-                </h3>
-                <p className="text-sm text-zinc-400 mb-6 leading-relaxed">
-                  A starting point for planning and producing business content.
-                </p>
-                <Link
-                  to="/packages"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-200 hover:text-orange-400 transition-colors"
-                >
-                  <span>View example package</span>
-                  <span className="text-orange-500">→</span>
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      
 
       {/* 5. FROM THE BLOG */}
       <section className="py-20 sm:py-28 border-b border-zinc-100 reveal-section" style={{ background: '#fffbf7' }}>
@@ -408,7 +371,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. ABOUT SWAPNO TECH */}
-      <section className="py-20 sm:py-28 bg-white border-b border-zinc-100 reveal-section" style={{ position: 'relative', overflow: 'hidden' }}>
+      <section className="py-20 sm:py-28 bg-white border-b border-orange-200 reveal-section " style={{ position: 'relative', overflow: 'hidden' }}>
         {/* Decorative orange orb */}
         <div
           aria-hidden="true"
@@ -435,7 +398,7 @@ export default function HomePage() {
             pointerEvents: 'none',
           }}
         />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative ">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
             <div className="lg:col-span-4 relative pl-6">
               <div className="about-deco-line" />
@@ -455,8 +418,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* <Team/> */}
-
+      
+      {/* 6. TESTIMONIALS */}
+      <Testimonials/>
+      <HomePackagesSection/>
       {/* 7. PRE-FOOTER CTA BANNER */}
       <PreFooterCTA />
 
@@ -513,5 +478,6 @@ export default function HomePage() {
         </Modal>
       )}
     </div>
+    </>
   );
 }

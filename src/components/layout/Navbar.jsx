@@ -6,11 +6,6 @@ import logo from "../../../public/images/logo.png"
 
 const INTRO_KEY = 'brand-intro-played';
 
-// Scroll korle nav kokhon compact hobe / kokhon abar expand hobe
-const COMPACT_AFTER = 10;   // nicher dike eto px scroll korle compact
-const EXPAND_AFTER = 8;     // upor dike eto px scroll korle expand
-const RESTORE_DELAY = 900;  // scroll thamle eto ms por abar expand
-
 // Ei session e animation age cholse kina check kore (storage block thakle o crash korbe na)
 function shouldPlayIntro() {
   try {
@@ -43,68 +38,25 @@ export default function Navbar() {
   const [playIntro] = useState(shouldPlayIntro);
   const location = useLocation();
 
-  // Compact/scrolled state DOM data-attribute e thake (React state na), tai scroll e re-render hoy na
+  // Scrolled state DOM data-attribute e thake (React state na), tai scroll e re-render hoy na
   const headerRef = useRef(null);
-  const menuOpenRef = useRef(false);
 
   // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Mobile menu khola thakle nav expanded thakbe
-  useEffect(() => {
-    menuOpenRef.current = mobileMenuOpen;
-    if (mobileMenuOpen && headerRef.current) headerRef.current.dataset.compact = 'false';
-  }, [mobileMenuOpen]);
-
-  // Scroll: nicher dike gele compact, thamle (delay er por) ba upor dike gele abar expand
+  // Scroll korle shadow ektu bere jay (nav er size ar bodlay na)
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let lastY = window.scrollY;
-    let acc = 0; // ek-i direction e joma howa scroll
     let raf = 0;
-    let timer = 0;
-
-    const setCompact = (v) => {
-      const s = v ? 'true' : 'false';
-      if (el.dataset.compact !== s) el.dataset.compact = s;
-    };
-    const armRestore = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => setCompact(false), RESTORE_DELAY);
-    };
 
     const update = () => {
       raf = 0;
-      const y = window.scrollY;
-      const dy = y - lastY;
-      lastY = y;
-      const atTop = y <= 8;
-      el.dataset.scrolled = atTop ? 'false' : 'true';
-
-      if (atTop || reduce.matches || menuOpenRef.current) {
-        acc = 0;
-        clearTimeout(timer);
-        setCompact(false);
-        return;
-      }
-      if (dy === 0) return;
-      if (dy > 0 !== acc > 0) acc = 0; // direction bodlale reset
-      acc += dy;
-
-      if (acc > COMPACT_AFTER) {
-        setCompact(true);
-        armRestore();
-      } else if (acc < -EXPAND_AFTER) {
-        clearTimeout(timer);
-        setCompact(false);
-      } else if (el.dataset.compact === 'true' && dy > 0) {
-        armRestore();
-      }
+      const s = window.scrollY > 8 ? 'true' : 'false';
+      if (el.dataset.scrolled !== s) el.dataset.scrolled = s;
     };
 
     const onScroll = () => {
@@ -116,7 +68,6 @@ export default function Navbar() {
     return () => {
       window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(raf);
-      clearTimeout(timer);
     };
   }, []);
 
@@ -136,35 +87,29 @@ export default function Navbar() {
 
       <header
         ref={headerRef}
-        data-compact="false"
         data-scrolled="false"
         className={`nav-shell ${playIntro ? 'nav-intro' : ''}`}
       >
         <style>{`
-          /* ---------- Size/spacing er values (expanded / compact) ---------- */
+          /* ---------- Size/spacing er values ---------- */
           .nav-shell {
             --ease: cubic-bezier(.22,.9,.3,1);
             --nav-radius: .125rem; /* rounded-sm. Beshi chaile .375rem (rounded-md) */
-            --nav-top: 10px; --nav-h: 56px; --nav-w: 72rem;
+            --nav-top: 10px; --nav-h: 56px; --nav-w: 76rem;
+            --nav-pad: 1.5rem; /* section er px-6 er sathe match */
             --logo: 40px; --brand: 1.25rem; --link-size: 15px; --link-gap: 1.25rem;
             --hint-gap: 24px; --pad-l: 16px; --pad-r: 10px;
             position: fixed; top: var(--nav-top); left: 0; right: 0; z-index: 50;
             display: flex; justify-content: center; pointer-events: none;
           }
-          .nav-shell[data-compact="true"] {
-            --nav-h: 53px; --nav-w: 70rem;
-            --logo: 38px; --link-gap: 1.2rem; --hint-gap: 22px;
-          }
           @media (min-width: 640px) {
-            .nav-shell { --brand: 1.5rem; }
+            .nav-shell { --brand: 1.5rem; --nav-pad: 2rem; } /* section er sm:px-8 er sathe match */
           }
           @media (min-width: 768px) {
             .nav-shell { --nav-top: 16px; --nav-h: 64px; --hint-gap: 29px; --pad-l: 22px; --pad-r: 24px; }
-            .nav-shell[data-compact="true"] { --nav-h: 60px; --hint-gap: 27px; }
           }
           @media (min-width: 1024px) {
             .nav-shell { --link-gap: 2rem; }
-            .nav-shell[data-compact="true"] { --link-gap: 1.8rem; }
           }
 
           /* Flow e jayga (nav er top gap + height), jate hero er position ager moto thake */
@@ -175,8 +120,7 @@ export default function Navbar() {
           @media (min-width: 768px) { .nav-spacer { height: 80px; } }
 
           .nav-stack {
-            width: min(calc(100% - 1.5rem), var(--nav-w));
-            transition: width .6s var(--ease);
+            width: min(calc(100% - 2 * var(--nav-pad)), var(--nav-w));
           }
 
           /* ---------- Floating glass pill ---------- */
@@ -186,29 +130,29 @@ export default function Navbar() {
             height: var(--nav-h); padding: 0 var(--pad-r) 0 var(--pad-l);
             border-radius: var(--nav-radius);
             box-shadow:
-              0 1px 0 rgba(255,255,255,.75) inset,
-              0 10px 30px -14px rgba(234,88,12,.22),
-              0 2px 10px -4px rgba(24,24,27,.06);
-            transition: height .6s var(--ease), box-shadow .45s ease;
+              0 1px 0 rgba(255,255,255,.55) inset,
+              0 10px 30px -14px rgba(234,88,12,.16),
+              0 2px 10px -4px rgba(24,24,27,.04);
+            transition: box-shadow .45s ease;
           }
           .nav-shell[data-scrolled="true"] .nav-pill {
             box-shadow:
-              0 1px 0 rgba(255,255,255,.75) inset,
-              0 18px 40px -16px rgba(234,88,12,.32),
-              0 3px 12px -4px rgba(24,24,27,.10);
+              0 1px 0 rgba(255,255,255,.55) inset,
+              0 18px 40px -16px rgba(234,88,12,.24),
+              0 3px 12px -4px rgba(24,24,27,.07);
           }
-          /* Glass: warm white + transparent orange + blur */
+          /* Glass: aro transparent warm white + halka orange + blur */
           .nav-glass {
             position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none;
             background:
-              radial-gradient(120% 170% at 100% 0%, rgba(253,186,116,.30), transparent 55%),
-              linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,250,245,.66) 60%, rgba(255,237,213,.58));
-            -webkit-backdrop-filter: blur(16px) saturate(1.6);
-            backdrop-filter: blur(16px) saturate(1.6);
+              radial-gradient(120% 170% at 100% 0%, rgba(253,186,116,.08), transparent 55%),
+              linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,250,245,.10) 60%, rgba(255,237,213,.08));
+            -webkit-backdrop-filter: blur(5px) saturate(1.4);
+            backdrop-filter: blur(5px) saturate(1.4);
           }
-          /* Scroll korle ektu beshi opaque */
+          /* Scroll korle ektu beshi opaque (ager cheye onek kom) */
           .nav-glass::before {
-            content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.35);
+            content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.04);
             opacity: 0; transition: opacity .45s ease;
           }
           .nav-shell[data-scrolled="true"] .nav-glass::before { opacity: 1; }
@@ -239,10 +183,10 @@ export default function Navbar() {
           }
           .nav-intro { animation: nav-drop .7s var(--ease) backwards; }
 
-          /* Brand + links: compact e chhoto hoy (smooth) */
-          .nav-logo { width: var(--logo); height: var(--logo); transition: width .6s var(--ease), height .6s var(--ease), transform .5s ease-out; }
-          .nav-brand { font-size: var(--brand); transition: font-size .6s var(--ease); }
-          .nav-links { gap: var(--link-gap); font-size: var(--link-size); transition: gap .6s var(--ease), font-size .6s var(--ease); }
+          /* Brand + links (size fixed, scroll e chhoto hoy na) */
+          .nav-logo { width: var(--logo); height: var(--logo); transition: transform .5s ease-out; }
+          .nav-brand { font-size: var(--brand); }
+          .nav-links { gap: var(--link-gap); font-size: var(--link-size); }
 
           /* ---------- Brand text right theke ashe, halka bounce kore boshe ---------- */
           @keyframes brand-slide-in {
@@ -279,7 +223,7 @@ export default function Navbar() {
             box-shadow: 0 12px 28px -10px rgba(234,88,12,.35);
             z-index: 10;
             opacity: 0; transform: translate(-50%, 6px) scale(.96);
-            transition: opacity .2s ease, transform .28s var(--ease), top .6s var(--ease);
+            transition: opacity .2s ease, transform .28s var(--ease);
           }
           .nav-hint::after {
             content: ''; position: absolute; top: -5px; left: 50%;
@@ -295,7 +239,7 @@ export default function Navbar() {
           /* Touch device e hover nei, tai dekhabo na */
           @media (hover: none) { .nav-hint { display: none; } }
 
-          /* ---------- Mobile drawer: pill er niche floating glass card ---------- */
+          /* ---------- Mobile drawer: pill er niche floating glass card (aro transparent) ---------- */
           .nav-drawer-wrap {
             display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
             transition: grid-template-rows .4s var(--ease), opacity .25s ease, visibility 0s linear .4s;
@@ -305,12 +249,12 @@ export default function Navbar() {
             transition-delay: 0s, 0s, 0s;
           }
           .nav-drawer-card {
-            margin-top: 8px; pointer-events: auto; border-radius: var(--nav-radius); padding: 12px 12px 16px;
-            background: linear-gradient(180deg, rgba(255,255,255,.93), rgba(255,247,237,.9));
-            -webkit-backdrop-filter: blur(16px) saturate(1.5);
-            backdrop-filter: blur(16px) saturate(1.5);
-            border: 1px solid rgba(255,255,255,.75);
-            box-shadow: 0 1px 0 rgba(255,255,255,.8) inset;
+            margin-top: 8px; pointer-events: auto; border-radius: var(--nav-radius); ;
+            background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,247,237,.26));
+            -webkit-backdrop-filter: blur(6px) saturate(1.4);
+            backdrop-filter: blur(6px) saturate(1.4);
+            border: 1px solid rgba(255,255,255,.6);
+            box-shadow: 0 1px 0 rgba(255,255,255,.6) inset;
           }
           .nav-drawer-item {
             opacity: 0; transform: translateY(-8px);
@@ -320,7 +264,7 @@ export default function Navbar() {
 
           @media (prefers-reduced-motion: reduce) {
             .nav-intro, .brand-intro, .nav-glass::after { animation: none; }
-            .nav-stack, .nav-pill, .nav-logo, .nav-brand, .nav-links, .nav-glass::before { transition: none; }
+            .nav-pill, .nav-logo, .nav-glass::before { transition: none; }
             .nav-hint { transition: opacity .15s ease; transform: translate(-50%, 0); }
             .nav-hint-host::after, .nav-drawer-wrap, .nav-drawer-item { transition: none; }
           }

@@ -1,7 +1,5 @@
-
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
@@ -69,48 +67,16 @@ const STAGES = [
   },
 ];
 
-const ITEMS_PER_PAGE = 3;
+// Mobile layout: first row = 4 options, second row = 3 options
+const MOBILE_ROW_ONE = STAGES.slice(0, 4);
+const MOBILE_ROW_TWO = STAGES.slice(4);
 
 export default function GrowthArchitecture() {
   const [activeStage, setActiveStage] = useState(0);
-  const [mobileStartIndex, setMobileStartIndex] = useState(0);
 
   const sectionRef = useRef(null);
 
   const reduced = useReducedMotion();
-
-  const totalPages = Math.ceil(
-    STAGES.length / ITEMS_PER_PAGE
-  );
-
-  const currentPage = Math.floor(
-    mobileStartIndex / ITEMS_PER_PAGE
-  );
-
-  const mobileStages = STAGES.slice(
-    mobileStartIndex,
-    mobileStartIndex + ITEMS_PER_PAGE
-  );
-
-  // Mobile navigation
-  const goToNextPage = () => {
-    setMobileStartIndex((prev) =>
-      Math.min(
-        prev + ITEMS_PER_PAGE,
-        (totalPages - 1) * ITEMS_PER_PAGE
-      )
-    );
-  };
-
-  const goToPreviousPage = () => {
-    setMobileStartIndex((prev) =>
-      Math.max(prev - ITEMS_PER_PAGE, 0)
-    );
-  };
-
-  const goToPage = (pageIndex) => {
-    setMobileStartIndex(pageIndex * ITEMS_PER_PAGE);
-  };
 
   // GSAP Scroll Animation
   useEffect(() => {
@@ -154,6 +120,56 @@ export default function GrowthArchitecture() {
         ease: 'easeOut',
       },
     }),
+  };
+
+  // Compact mobile option tile
+  const renderMobileTile = (stage) => {
+    const idx = STAGES.findIndex((item) => item.step === stage.step);
+    const isSelected = activeStage === idx;
+
+    return (
+      <button
+        key={stage.step}
+        type="button"
+        onClick={() => setActiveStage(idx)}
+        aria-pressed={isSelected}
+        className={`relative min-w-0 min-h-[62px] rounded-lg border px-1.5 py-2 text-left overflow-hidden transition-all duration-300 ${
+          isSelected
+            ? 'bg-[#18181B] text-white border-[#18181B] shadow-[0_6px_18px_rgba(249,115,22,0.12)]'
+            : 'bg-white text-[#18181B] border-black/[0.08] hover:border-[#F97316]/50'
+        }`}
+      >
+        <div className="flex items-center justify-between mb-1">
+          <span
+            className={`font-mono text-[9px] leading-none ${
+              isSelected ? 'text-[#F97316]' : 'text-neutral-400'
+            }`}
+          >
+            {stage.step}
+          </span>
+
+          {isSelected && (
+            <CheckCircle2 size={11} className="text-[#F97316]" />
+          )}
+        </div>
+
+        <div className="font-bold text-[10px] leading-tight uppercase">
+          {stage.title}
+        </div>
+
+        <div
+          className={`mt-0.5 text-[8px] leading-tight ${
+            isSelected ? 'text-neutral-300' : 'text-neutral-500'
+          }`}
+        >
+          {stage.tagline}
+        </div>
+
+        {isSelected && (
+          <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#F97316]" />
+        )}
+      </button>
+    );
   };
 
   return (
@@ -249,137 +265,19 @@ export default function GrowthArchitecture() {
           )}
         </div>
 
-        {/* MOBILE: 3 Options + Navigation */}
-        <div className="lg:hidden mb-8 sm:mb-10">
+        {/* MOBILE: all 7 options at the top, 4 + 3 compact grid */}
+        <div className="lg:hidden mb-5">
 
-          {/* Navigation */}
-          <div className="flex items-center justify-between mb-3">
-
-            <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
-              Select a Stage
-            </span>
-
-            <div className="flex items-center gap-2">
-
-              <span className="font-mono text-[10px] text-neutral-400">
-                {String(currentPage + 1).padStart(2, '0')}
-                {' / '}
-                {String(totalPages).padStart(2, '0')}
-              </span>
-
-              <button
-                type="button"
-                onClick={goToPreviousPage}
-                disabled={mobileStartIndex === 0}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 bg-white text-[#18181B] disabled:opacity-30 transition-all"
-                aria-label="Previous options"
-              >
-                <ArrowLeft size={16} />
-              </button>
-
-              <button
-                type="button"
-                onClick={goToNextPage}
-                disabled={
-                  mobileStartIndex >=
-                  (totalPages - 1) * ITEMS_PER_PAGE
-                }
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#18181B] text-white hover:bg-[#F97316] disabled:opacity-30 transition-all"
-                aria-label="Next options"
-              >
-                <ArrowRight size={16} />
-              </button>
-
-            </div>
+          {/* Row 1: 4 options */}
+          <div className="grid grid-cols-4 gap-2">
+            {MOBILE_ROW_ONE.map((stage) => renderMobileTile(stage))}
           </div>
 
-          {/* Mobile Options */}
-          <div className="grid grid-cols-3 gap-2">
-
-            {mobileStages.map((stage) => {
-              const idx = STAGES.findIndex(
-                (item) => item.step === stage.step
-              );
-
-              const isSelected = activeStage === idx;
-
-              return (
-                <button
-                  key={stage.step}
-                  type="button"
-                  onClick={() => setActiveStage(idx)}
-                  aria-pressed={isSelected}
-                  className={`relative min-w-0 min-h-[76px] rounded-lg border p-2.5 text-left transition-all duration-300 ${
-                    isSelected
-                      ? 'bg-[#18181B] text-white border-[#18181B]'
-                      : 'bg-white text-[#18181B] border-black/[0.08] hover:border-[#F97316]/50'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-
-                    <span
-                      className={`font-mono text-[10px] ${
-                        isSelected
-                          ? 'text-[#F97316]'
-                          : 'text-neutral-400'
-                      }`}
-                    >
-                      {stage.step}
-                    </span>
-
-                    {isSelected && (
-                      <CheckCircle2
-                        size={13}
-                        className="text-[#F97316]"
-                      />
-                    )}
-
-                  </div>
-
-                  <div className="font-bold text-[11px] leading-tight tracking-wide">
-                    {stage.title}
-                  </div>
-
-                  <div
-                    className={`mt-1 text-[9px] leading-tight ${
-                      isSelected
-                        ? 'text-neutral-300'
-                        : 'text-neutral-500'
-                    }`}
-                  >
-                    {stage.tagline}
-                  </div>
-
-                  {isSelected && (
-                    <span className="absolute bottom-0 left-0 right-0 h-1 bg-[#F97316]" />
-                  )}
-                </button>
-              );
-            })}
-
+          {/* Row 2: 3 options */}
+          <div className="grid grid-cols-3 gap-2 mt-2">
+            {MOBILE_ROW_TWO.map((stage) => renderMobileTile(stage))}
           </div>
 
-          {/* Page Indicators */}
-          <div className="flex justify-center gap-1.5 mt-4">
-
-            {Array.from({ length: totalPages }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => goToPage(index)}
-                className={`h-1 rounded-full transition-all ${
-                  currentPage === index
-                    ? 'w-6 bg-[#F97316]'
-                    : 'w-1.5 bg-neutral-300'
-                }`}
-                aria-label={`Show option group ${index + 1}`}
-                aria-current={
-                  currentPage === index ? 'true' : undefined
-                }
-              />
-            ))}
-
-          </div>
         </div>
 
         {/* DESKTOP: Original 7-Column Stage Grid - Unchanged */}

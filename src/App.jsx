@@ -13,6 +13,7 @@ import ContactPage from './pages/ContactPage';
 import FloatingContact from './components/ui/Floatingcontact';
 import ChatNudge from './components/ui/Chatnudge';
 import CustomCursor from './components/ui/Customcursor';
+import IntroExperience from './components/intro/IntroExperience';
 
 // Helper to scroll to top on page navigation
 function ScrollToTop() {
@@ -33,6 +34,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <IntroExperience/>
       <FloatingContact/>
       <CustomCursor/>
       <ChatNudge brandName="Swapno Tech" />

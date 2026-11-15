@@ -1,21 +1,44 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { GOAL_OPTIONS } from '../../data/solutionsData';
-import { ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function GoalMatcher() {
   const [selectedId, setSelectedId] = useState('start');
-  const [isMobileOptionsOpen, setIsMobileOptionsOpen] = useState(false);
+  const [isMobileDetailOpen, setIsMobileDetailOpen] = useState(false);
+  const mobileAreaRef = useRef(null);
 
   const activeOption =
     GOAL_OPTIONS.find((opt) => opt.id === selectedId) || GOAL_OPTIONS[0];
 
+  // Desktop: just switch the active option
   const handleOptionSelect = (optionId) => {
     setSelectedId(optionId);
-    setIsMobileOptionsOpen(false);
   };
 
+  // Mobile: open / close the detail view
+  const scrollToMobileArea = () => {
+    requestAnimationFrame(() => {
+      mobileAreaRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  };
+
+  const openMobileDetail = (optionId) => {
+    setSelectedId(optionId);
+    setIsMobileDetailOpen(true);
+    scrollToMobileArea();
+  };
+
+  const closeMobileDetail = () => {
+    setIsMobileDetailOpen(false);
+    scrollToMobileArea();
+  };
+
+  /* ---------------- Desktop option button (unchanged) ---------------- */
   const renderOption = (option, idx) => {
     const isSelected = option.id === selectedId;
 
@@ -78,6 +101,90 @@ export default function GoalMatcher() {
     );
   };
 
+  /* ---------------- Mobile option button ---------------- */
+  const renderMobileOption = (option, idx) => (
+    <motion.button
+      key={option.id}
+      type="button"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: idx * 0.04, ease: 'easeOut' }}
+      whileTap={{ scale: 0.98 }}
+      onClick={() => openMobileDetail(option.id)}
+      className="w-full text-left px-5 py-4 border border-black/[0.07] rounded-lg bg-white/80 backdrop-blur-sm text-[#18181B] flex items-center justify-between gap-3 transition-all duration-300 hover:border-[#F97316]/50 active:border-[#F97316]/60"
+    >
+      <div>
+        <div className="font-display font-bold text-base tracking-tight">
+          {option.label}
+        </div>
+
+        <div className="text-xs font-mono mt-1.5 text-neutral-500">
+          {option.subtitle}
+        </div>
+      </div>
+
+      <div className="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center shrink-0">
+        <ChevronRight className="w-4 h-4 text-[#F97316]" />
+      </div>
+    </motion.button>
+  );
+
+  /* ---------------- Detail content (shared: desktop + mobile) ---------------- */
+  const renderDetailContent = () => (
+    <>
+      <div className="font-mono text-xs uppercase tracking-widest text-[#F97316] mb-3">
+        Matched Capability / Solution
+      </div>
+
+      <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#18181B] mb-4">
+        {activeOption.headline}
+      </h3>
+
+      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-8">
+        {activeOption.description}
+      </p>
+
+      {/* Recommended Blueprint */}
+      <div className="border-t border-black/[0.07] pt-6 mb-8">
+        <div className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-4">
+          Recommended Solution Model:{' '}
+          <span className="font-bold text-[#18181B]">
+            {activeOption.solution}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {activeOption.deliverables.map((item, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, x: 8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.3,
+                delay: idx * 0.04,
+              }}
+              className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-700"
+            >
+              <Check className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+
+              <span>{item}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Direct Action Link */}
+      <Link
+        to="/contact"
+        className="group relative overflow-hidden inline-flex items-center gap-3 px-6 py-3.5 bg-[#F97316] hover:bg-[#EA580C] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-md transition-all duration-300 shadow-[0_5px_20px_rgba(249,115,22,0.15)] hover:shadow-[0_8px_25px_rgba(249,115,22,0.25)] hover:-translate-y-0.5"
+      >
+        <span>Build This With Swapno Tech</span>
+
+        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+      </Link>
+    </>
+  );
+
   return (
     <section className="relative isolate overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-black/[0.06] bg-[#FFFCF9] text-[#18181B] transition-colors">
 
@@ -128,110 +235,76 @@ export default function GoalMatcher() {
         {/* Interactive Problem Selector Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
 
-          {/* Desktop Options Column */}
+          {/* Desktop Options Column (unchanged) */}
           <div className="hidden lg:flex lg:col-span-5 flex-col gap-3 h-full">
             {GOAL_OPTIONS.map((option, idx) => renderOption(option, idx))}
           </div>
 
-          {/* Mobile Goal Selector */}
-          <div className="lg:hidden relative">
-
-            <button
-              type="button"
-              onClick={() =>
-                setIsMobileOptionsOpen((prev) => !prev)
-              }
-              aria-expanded={isMobileOptionsOpen}
-              className="w-full flex items-center justify-between gap-4 px-5 py-4 bg-white/85 backdrop-blur-md border border-black/[0.08] rounded-xl shadow-[0_5px_20px_rgba(24,24,27,0.04)] text-left transition-all duration-300 hover:border-[#F97316]/50"
-            >
-              <div>
-                <span className="block font-mono text-[10px] uppercase tracking-widest text-[#F97316] mb-1">
-                  Choose Your Goal
-                </span>
-
-                <span className="block font-display font-bold text-base text-[#18181B]">
-                  {activeOption.label}
-                </span>
-
-                <span className="block text-xs text-neutral-500 mt-0.5">
-                  {activeOption.subtitle}
-                </span>
-              </div>
-
-              <motion.div
-                animate={{
-                  rotate: isMobileOptionsOpen ? 180 : 0,
-                }}
-                transition={{ duration: 0.3 }}
-                className="w-9 h-9 rounded-full bg-orange-50 flex items-center justify-center shrink-0"
-              >
-                <ChevronDown className="w-5 h-5 text-[#F97316]" />
-              </motion.div>
-            </button>
-
-            <AnimatePresence>
-              {isMobileOptionsOpen && (
+          {/* ---------------- Mobile: options list <-> detail ---------------- */}
+          <div
+            ref={mobileAreaRef}
+            className="lg:hidden relative scroll-mt-6"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {!isMobileDetailOpen ? (
+                /* Options list: only options are visible */
                 <motion.div
-                  initial={{ opacity: 0, height: 0, y: -8 }}
-                  animate={{ opacity: 1, height: 'auto', y: 0 }}
-                  exit={{ opacity: 0, height: 0, y: -8 }}
-                  transition={{
-                    duration: 0.3,
-                    ease: 'easeInOut',
-                  }}
-                  className="overflow-hidden"
+                  key="mobile-options"
+                  initial={{ opacity: 0, x: -48 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -48 }}
+                  transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  className="flex flex-col gap-3"
                 >
-                  <div className="flex flex-col gap-2.5 pt-3 pb-1">
-                    {GOAL_OPTIONS.map((option, idx) => {
-                      const isSelected = option.id === selectedId;
+                  {GOAL_OPTIONS.map((option, idx) =>
+                    renderMobileOption(option, idx)
+                  )}
+                </motion.div>
+              ) : (
+                /* Detail view: slides in, with close button */
+                <motion.div
+                  key="mobile-detail"
+                  initial={{ opacity: 0, x: 48 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 48 }}
+                  transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  className="relative"
+                >
+                  <div className="absolute -inset-3 bg-orange-100/20 blur-3xl rounded-full pointer-events-none" />
 
-                      return (
-                        <motion.button
-                          key={option.id}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{
-                            duration: 0.25,
-                            delay: idx * 0.04,
-                          }}
-                          onClick={() => handleOptionSelect(option.id)}
-                          aria-pressed={isSelected}
-                          className={`w-full text-left px-5 py-3.5 border rounded-lg flex items-center justify-between gap-3 transition-all duration-300 ${
-                            isSelected
-                              ? 'bg-[#18181B] text-white border-[#18181B]'
-                              : 'bg-white/80 text-[#18181B] border-black/[0.07] hover:border-[#F97316]/50'
-                          }`}
-                        >
-                          <div>
-                            <div className="font-display font-bold text-sm">
-                              {option.label}
-                            </div>
+                  <div className="relative bg-white/80 backdrop-blur-md border border-black/[0.07] rounded-xl p-6 shadow-[0_12px_45px_rgba(24,24,27,0.035)] overflow-hidden">
 
-                            <div
-                              className={`text-xs font-mono mt-1 ${
-                                isSelected
-                                  ? 'text-neutral-300'
-                                  : 'text-neutral-500'
-                              }`}
-                            >
-                              {option.subtitle}
-                            </div>
-                          </div>
+                    {/* Decorative Accent */}
+                    <div className="absolute top-0 right-0 w-48 h-48 bg-orange-100/30 blur-[80px] rounded-full pointer-events-none" />
 
-                          {isSelected && (
-                            <Check className="w-4 h-4 text-[#F97316] shrink-0" />
-                          )}
-                        </motion.button>
-                      );
-                    })}
+                    {/* Close bar */}
+                    <div className="relative z-10 flex items-center justify-between gap-3 mb-6 pb-4 border-b border-black/[0.07]">
+                      <span className="font-display font-bold text-sm text-[#18181B] truncate">
+                        {activeOption.label}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={closeMobileDetail}
+                        aria-label="Close and go back to options"
+                        className="shrink-0 inline-flex items-center gap-1.5 pl-3 pr-2.5 py-1.5 rounded-full bg-[#18181B] text-white text-xs font-semibold transition-colors duration-300 hover:bg-[#F97316]"
+                      >
+                        Close
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    <div className="relative z-10">
+                      {renderDetailContent()}
+                    </div>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Solution / Capability Panel */}
-          <div className="lg:col-span-7 relative h-full">
+          {/* Solution / Capability Panel (desktop only, design unchanged) */}
+          <div className="hidden lg:block lg:col-span-7 relative h-full">
 
             <div className="absolute -inset-4 bg-orange-100/20 blur-3xl rounded-full pointer-events-none" />
 
@@ -249,56 +322,7 @@ export default function GoalMatcher() {
                   transition={{ duration: 0.3, ease: 'easeOut' }}
                   className="relative z-10"
                 >
-                  <div className="font-mono text-xs uppercase tracking-widest text-[#F97316] mb-3">
-                    Matched Capability / Solution
-                  </div>
-
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#18181B] mb-4">
-                    {activeOption.headline}
-                  </h3>
-
-                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-8">
-                    {activeOption.description}
-                  </p>
-
-                  {/* Recommended Blueprint */}
-                  <div className="border-t border-black/[0.07] pt-6 mb-8">
-                    <div className="font-mono text-xs uppercase tracking-wider text-neutral-500 mb-4">
-                      Recommended Solution Model:{' '}
-                      <span className="font-bold text-[#18181B]">
-                        {activeOption.solution}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {activeOption.deliverables.map((item, idx) => (
-                        <motion.div
-                          key={idx}
-                          initial={{ opacity: 0, x: 8 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{
-                            duration: 0.3,
-                            delay: idx * 0.04,
-                          }}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-700"
-                        >
-                          <Check className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
-
-                          <span>{item}</span>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Direct Action Link */}
-                  <Link
-                    to="/contact"
-                    className="group relative overflow-hidden inline-flex items-center gap-3 px-6 py-3.5 bg-[#F97316] hover:bg-[#EA580C] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-md transition-all duration-300 shadow-[0_5px_20px_rgba(249,115,22,0.15)] hover:shadow-[0_8px_25px_rgba(249,115,22,0.25)] hover:-translate-y-0.5"
-                  >
-                    <span>Build This With Swapno Tech</span>
-
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  {renderDetailContent()}
                 </motion.div>
               </AnimatePresence>
             </div>

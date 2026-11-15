@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, AlertCircle, Mail, Phone, Minus, Plus, Sparkles, ChevronDown, Loader2 } from 'lucide-react';
 import { companyData } from '../data/companyData';
 import { servicesData } from '../data/servicesData';
-import { monthlyTiers, featureGroups, adSpendNote } from '../data/packagesData'; // <-- tomar packages file er path
+import { monthlyTiers, featureGroups, adSpendNote, projectPackages } from '../data/packagesData';
+import PortfolioShowcase from '../components/project-inquiry/PortfolioShowcase';
+import ServiceCustomizationForm from '../components/project-inquiry/ServiceCustomizationForm';
+import Testimonials from '../components/ui/Testimonials';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
@@ -123,7 +126,23 @@ function Toggle({ label, checked, onChange }) {
 
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
-  const prefilledService = searchParams.get('service') || searchParams.get('package') || '';
+  const packageParam = searchParams.get('package');
+  const selectedPackage = projectPackages.find(
+    (pkg) =>
+      pkg.id === packageParam ||
+      pkg.title.toLowerCase() === packageParam?.toLowerCase()
+  ) || null;
+  const prefilledService =
+    searchParams.get('service') ||
+    selectedPackage?.title ||
+    searchParams.get('package') ||
+    '';
+  const [inquiryReference] = useState(() => {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+    return `ST-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  });
 
   const [formData, setFormData] = useState({
     name: '',
@@ -135,6 +154,8 @@ export default function ContactPage() {
   const [customize, setCustomize] = useState(false);
   const [basePlan, setBasePlan] = useState('');
   const [custom, setCustom] = useState(EMPTY_CUSTOM);
+  const [inquiryStage, setInquiryStage] = useState('inquiry');
+  const [submittedInfo, setSubmittedInfo] = useState(null);
   const [botcheck, setBotcheck] = useState(false); // honeypot
   const [formStatus, setFormStatus] = useState({ loading: false, error: '', success: false });
 
@@ -206,6 +227,12 @@ export default function ContactPage() {
       'Budget Range': formData.budgetRange || 'Not given',
       'Custom Package': customize ? buildSummary(basePlan, custom) : 'Not customized',
       Message: formData.message,
+      ...(selectedPackage
+        ? {
+            'Selected Package': selectedPackage.title,
+            'Inquiry Reference': inquiryReference,
+          }
+        : {}),
       ...(isEmail ? { email: formData.contactInfo } : {}), // email hole Gmail e Reply dilei client er kache jabe
     };
 
@@ -217,6 +244,16 @@ export default function ContactPage() {
       });
       const data = await res.json();
       if (data.success) {
+        if (selectedPackage) {
+          setSubmittedInfo({
+            name: formData.name,
+            email: isEmail ? formData.contactInfo : '',
+            phone: isEmail ? '' : formData.contactInfo,
+            company: '',
+            message: formData.message,
+          });
+          setInquiryStage('customize');
+        }
         setFormStatus({ loading: false, error: '', success: true });
       } else {
         setFormStatus({ loading: false, success: false, error: data.message || 'Something went wrong. Please try again.' });
@@ -232,6 +269,8 @@ export default function ContactPage() {
     setCustomize(false);
     setBasePlan('');
     setCustom(EMPTY_CUSTOM);
+    setInquiryStage('inquiry');
+    setSubmittedInfo(null);
   };
 
   return (
@@ -334,8 +373,28 @@ export default function ContactPage() {
         </div>
       </section>
 
+      {selectedPackage && (
+        <section className="contact-warm-bg">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <PortfolioShowcase
+              pkg={selectedPackage}
+              compact
+              onNext={() =>
+                document
+                  .getElementById('package-inquiry-form')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            />
+          </div>
+        </section>
+      )}
+
       {/* FORM & INFO */}
-      <section ref={revealRef} className="py-16 sm:py-24 contact-warm-bg">
+      <section
+        id={selectedPackage ? 'package-inquiry-form' : undefined}
+        ref={revealRef}
+        className="py-16 sm:py-24 contact-warm-bg"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Form */}
@@ -344,7 +403,44 @@ export default function ContactPage() {
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">Start an inquiry</h2>
               </div>
 
-              {formStatus.success ? (
+              {formStatus.success ? selectedPackage ? (
+                inquiryStage === 'customize' ? (
+                  <ServiceCustomizationForm
+                    pkg={selectedPackage}
+                    submittedInfo={submittedInfo}
+                    inquiryReference={inquiryReference}
+                    onSkip={() => setInquiryStage('thankyou')}
+                    onSuccess={() => setInquiryStage('thankyou')}
+                  />
+                ) : (
+                  <div className="p-6 bg-orange-50 border border-orange-200 rounded-lg text-zinc-800 space-y-4 text-center" role="status">
+                    <div className="flex items-center justify-center gap-2 text-orange-600 font-bold">
+                      <CheckCircle2 className="w-5 h-5" />
+                      <span>Thank You for Choosing Us!</span>
+                    </div>
+                    <p className="text-sm leading-relaxed">
+                      Your project inquiry has been successfully received. Our team will review your requirements and contact you soon.
+                    </p>
+                    <dl className="space-y-2 text-sm">
+                      <div>
+                        <dt className="font-semibold">Client Name</dt>
+                        <dd>{submittedInfo?.name}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold">Selected Package</dt>
+                        <dd>{selectedPackage.title}</dd>
+                      </div>
+                    </dl>
+                    <p className="text-sm text-zinc-600">Confirmation: Your inquiry has been received.</p>
+                    <Link
+                      to="/"
+                      className="inline-flex items-center justify-center rounded-md bg-orange-600 px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-orange-500"
+                    >
+                      Return to Homepage
+                    </Link>
+                  </div>
+                )
+              ) : (
                 <div className="p-6 bg-orange-50 border border-orange-200 rounded-lg text-zinc-800 space-y-3" role="status">
                   <div className="flex items-center gap-2 text-orange-600 font-bold">
                     <CheckCircle2 className="w-5 h-5" />
@@ -393,6 +489,7 @@ export default function ContactPage() {
                       <label htmlFor="serviceInterest" className="block text-xs font-bold text-zinc-800 mb-2">Service Interest</label>
                       <select id="serviceInterest" name="serviceInterest" value={formData.serviceInterest} onChange={handleChange} className={inputCls}>
                         <option value="">Select an interest</option>
+                        {selectedPackage && <option value={selectedPackage.title}>{selectedPackage.title}</option>}
                         {servicesData.map((s) => (
                           <option key={s.id} value={s.title}>{s.title}</option>
                         ))}
@@ -405,8 +502,8 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  {/* ---------- CUSTOMIZE YOUR PACKAGE (optional) ---------- */}
-                  <div className="rounded-xl border border-zinc-200 bg-zinc-50/60">
+                  {!selectedPackage && (
+                    <div className="rounded-xl border border-zinc-200 bg-zinc-50/60">
                     <button
                       type="button"
                       onClick={() => setCustomize((v) => !v)}
@@ -462,6 +559,7 @@ export default function ContactPage() {
                       </div>
                     )}
                   </div>
+                  )}
 
                   <div>
                     <label htmlFor="message" className="block text-xs font-bold text-zinc-800 mb-2">Message *</label>
@@ -519,6 +617,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      {selectedPackage && <Testimonials />}
     </div>
   );
 }
