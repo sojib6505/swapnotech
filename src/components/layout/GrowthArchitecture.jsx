@@ -210,7 +210,7 @@ export default function GrowthArchitecture() {
 
                 <span className="text-neutral-400">/</span>
 
-                <span className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+                <span className="font-mono text-xs uppercase tracking-widest text-white">
                   Signature Interaction
                 </span>
               </div>
@@ -219,7 +219,7 @@ export default function GrowthArchitecture() {
                 Growth Architecture.
               </h2>
 
-              <p className="text-sm sm:text-base text-neutral-600 max-w-md">
+              <p className="text-sm sm:text-base text-white max-w-md ">
                 Growth is not a single tactic. It is a connected sequence. If one link fails, revenue leaks.
               </p>
             </div>

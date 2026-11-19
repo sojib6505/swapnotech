@@ -10,10 +10,15 @@ import PackagesPage from './pages/PackagesPage';
 import PortfolioPage from './pages/PortfolioPage';
 import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
+import ProductsPage from './pages/ProductsPage';
+import HostingPage from './pages/HostingPage';
+import LandingPageProductPage from './pages/LandingPageProductPage';
+import SwapnoAIPage from './pages/SwapnoAIPage';
 import FloatingContact from './components/ui/Floatingcontact';
 import ChatNudge from './components/ui/Chatnudge';
 import CustomCursor from './components/ui/Customcursor';
 import IntroExperience from './components/intro/IntroExperience';
+import About from './pages/About';
 
 // Helper to scroll to top on page navigation
 function ScrollToTop() {
@@ -35,7 +40,6 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <IntroExperience/>
-      <FloatingContact/>
       <CustomCursor/>
       <ChatNudge brandName="Swapno Tech" />
       <div className="min-h-screen flex flex-col bg-white text-zinc-900">
@@ -48,6 +52,11 @@ export default function App() {
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/products/hosting" element={<HostingPage />} />
+            <Route path="/products/landing-page" element={<LandingPageProductPage />} />
+            <Route path="/products/swapno-ai" element={<SwapnoAIPage />} />
             {/* Catch-all redirect to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

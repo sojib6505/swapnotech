@@ -235,9 +235,6 @@ export default function PortfolioPreview() {
             <h2 id="work-heading" className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
               A look at the work.
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-zinc-600 sm:text-base">
-              Kono ekta tile e click koro, ba nicher category theke direct oi section e jao.
-            </p>
           </div>
           <Link
             to="/portfolio"

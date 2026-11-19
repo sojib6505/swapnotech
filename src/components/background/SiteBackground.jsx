@@ -10,11 +10,14 @@ export const BG_VIDEO_URL =
  * object-cover, plus the bottom-only 24px backdrop blur masked with
  * linear-gradient(to top, black 0%, transparent 45%) and no dark gradient.
  *
- * ADDED (not in the reference): the layer fades in as the visitor scrolls past the Hero
- * (from fadeStart to fadeEnd viewport-heights), so the Hero is never affected and the
- * video is paused while it is invisible.
+ * ADDED (not in the reference): the layer fades in as the Hero's bottom edge rises up the
+ * screen (from `fadeFrom` to `fadeTo`, as fractions of the viewport height), so the Hero is
+ * never affected, and the video is paused while it is invisible.
+ *
+ * IMPORTANT: render this INSIDE the page's `relative isolate` wrapper (as its last child),
+ * not next to it, so the fixed layer paints above any opaque wrapper behind the page.
  */
-export default function SiteBackground({ src = BG_VIDEO_URL, fadeStart = 0.2, fadeEnd = 0.8 }) {
+export default function SiteBackground({ src = BG_VIDEO_URL, fadeFrom = 0.9, fadeTo = 0.4 }) {
   const rootRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -25,10 +28,17 @@ export default function SiteBackground({ src = BG_VIDEO_URL, fadeStart = 0.2, fa
     let raf = 0;
     let playing = false;
 
+    // The Hero = first non-<style> sibling of this layer (same rule as useGlassSurfaces).
+    const findHero = () => [...(root.parentElement ? root.parentElement.children : [])]
+      .find((el) => el !== root && el.tagName !== 'STYLE');
+
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
-      const t = (window.scrollY - vh * fadeStart) / (vh * (fadeEnd - fadeStart));
+      const hero = findHero();
+      const t = hero
+        ? (vh * fadeFrom - hero.getBoundingClientRect().bottom) / (vh * (fadeFrom - fadeTo))
+        : (window.scrollY - vh * 0.2) / (vh * 0.6);
       const o = Math.min(1, Math.max(0, t));
       root.style.opacity = String(o);
       if (reduce) return; // reduced motion: keep the first frame, never play
@@ -36,16 +46,19 @@ export default function SiteBackground({ src = BG_VIDEO_URL, fadeStart = 0.2, fa
       else if (o === 0 && playing) { playing = false; video.pause(); }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onError = () => console.warn('[SiteBackground] the video could not be loaded:', src);
 
     update();
+    video.addEventListener('error', onError);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
       cancelAnimationFrame(raf);
+      video.removeEventListener('error', onError);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [fadeStart, fadeEnd]);
+  }, [src, fadeFrom, fadeTo]);
 
   return (
     <div ref={rootRef} className="swp-bg" aria-hidden="true">

@@ -13,7 +13,7 @@ function HomePackageCard({ tier }) {
       className={`relative flex h-full min-w-0 flex-col rounded-xl border p-2 transition-all duration-300 sm:rounded-2xl sm:p-5 ${
         featured
           ? "border-zinc-800 bg-zinc-950 text-white shadow-lg shadow-orange-500/10"
-          : "border-zinc-200 bg-white text-zinc-950 hover:shadow-lg"
+          : "border-zinc-200 bg-white text-white hover:shadow-lg"
       }`}
     >
       {featured && (
@@ -64,7 +64,7 @@ function HomePackageCard({ tier }) {
 
             <span
               className={`break-words ${
-                featured ? "text-zinc-300" : "text-zinc-600"
+                featured ? "text-zinc-300" : "text-zinc-300"
               }`}
             >
               {item}

@@ -2,13 +2,13 @@
    useGlassSurfaces tagged with data-swp-glass, so the Hero and everything else are untouched.
    Tune the look with these numbers: */
 :root {
-  --swp-light-section: .58;  /* white tint over the video behind light sections   */
-  --swp-light-card: .78;     /* white tint on light cards (keeps dark text readable) */
-  --swp-dark-section: .42;
-  --swp-dark-card: .55;
-  --swp-blur: 12px;
+  --swp-light-section: .0;  /* white tint over the video behind light sections   */
+  --swp-light-card: .0;     /* white tint on light cards (keeps dark text readable) */
+  --swp-dark-section: .0;
+  --swp-dark-card: .20;
+  --swp-blur: 0px;
 }
-@media (max-width: 768px) { :root { --swp-blur: 7px; } }
+@media (max-width: 768px) { :root { --swp-blur: 4px; } }
 
 [data-swp-glass] {
   -webkit-backdrop-filter: blur(var(--swp-blur)) saturate(150%);
@@ -39,3 +39,9 @@
 /* Small orange labels (e.g. "WHAT WE DO") lose contrast on a tinted glass over the video: darken them. */
 [data-swp-glass="light"] .text-orange-600,
 [data-swp-glass="light"] .text-orange-700 { color: #9a3412; }
+
+/* With a much more transparent section, dark text sitting directly on the video needs a soft light halo to stay readable. */
+[data-swp-glass="light"][data-swp-tier="section"] :is(h1, h2, h3, h4, p, span, li, label) {
+  text-shadow: 0 0 14px rgba(255,255,255,.65), 0 0 3px rgba(255,255,255,.5);
+}
+[data-swp-glass][data-swp-tier="card"] :is(h1, h2, h3, h4, p, span, li, label) { text-shadow: none; }
