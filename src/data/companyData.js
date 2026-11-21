@@ -19,8 +19,10 @@ export const companyData = {
     { name: 'Instagram', url: '#' },
   ],
   navLinks: [
+    { label: 'Home', path: '/' },
     { label: 'Services', path: '/services' },
     { label: 'Packages', path: '/packages' },
+    { label: 'About us', path: '/about' },
     // { label: 'Portfolio', path: '/portfolio' },
     // { label: 'Blog', path: '/blog' },
     { label: 'Contact', path: '/contact' },

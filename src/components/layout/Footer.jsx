@@ -1,9 +1,8 @@
-
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { companyData } from '../../data/companyData';
-import { MessageCircle, Facebook, Phone } from 'lucide-react';
-import logo from "../../../public/images/logo.png"
+import React from "react";
+import { Link } from "react-router-dom";
+import { companyData } from "../../data/companyData";
+import { MessageCircle, MapPin, Phone } from "lucide-react";
+import logo from "../../../public/images/logo.png";
 
 export default function Footer() {
   return (
@@ -122,7 +121,6 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-
           {/* Brand & Purpose Column */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
@@ -141,6 +139,20 @@ export default function Footer() {
                 {companyData.contact.emailPlaceholder}
               </span>
             </div>
+            <div className="pt-2">
+              <div className="inline-block px-3 py-1 bg-zinc-900 text-zinc-400 rounded text-xs font-mono border border-zinc-800 ">
+              <div className="flex items-center gap-1">
+                  <MapPin
+                  size={16}
+                  className="mt-0.5 shrink-0 text-orange-500 transition-colors duration-300 group-hover:text-orange-400"
+                />
+
+                <span className="leading-relaxed transition-colors duration-300 group-hover:text-white">
+                  Azampur, Uttara, Dhaka, Bangladesh
+                </span>
+              </div>
+              </div>
+            </div>
 
             {/* Social & Contact Icons */}
             <div className="flex items-center gap-3 pt-3">
@@ -155,7 +167,7 @@ export default function Footer() {
                 <MessageCircle size={19} />
               </a>
 
-              <a
+              {/* <a
                 href="https://www.facebook.com/swapnotech"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -164,7 +176,7 @@ export default function Footer() {
                 className="footer-social footer-social-fb"
               >
                 <Facebook size={19} />
-              </a>
+              </a> */}
 
               <a
                 href="tel:+8801994366641"
@@ -199,13 +211,11 @@ export default function Footer() {
                     </Link>
                   </li>
 
-                  {/*
                   <li>
-                    <Link to="/blog" className="footer-link">
-                      Blog
+                    <Link to="/about" className="footer-link">
+                      About Us
                     </Link>
                   </li>
-                  */}
                 </ul>
               </div>
 
@@ -234,7 +244,6 @@ export default function Footer() {
               </div>
             </div>
           </div>
-
         </div>
 
         {/* Bottom Legal */}

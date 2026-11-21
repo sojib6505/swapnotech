@@ -8,7 +8,7 @@ export default function About() {
   return (
     <main className="bg-white text-[#18181B]">
       <AboutSection />
-      <Team />
+      {/* <Team /> */}
       <BeliefsSection />
       <ServicesSection />
       <ClientLogos/>

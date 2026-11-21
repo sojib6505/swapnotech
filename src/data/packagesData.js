@@ -1,77 +1,219 @@
-// Monthly plans: tier gulor values screenshot theke neya
-// Cell value: true = included (✓), false = not included (—), string = text dekhabe
+
+/* =========================================
+   Monthly Pricing Plans
+   Values order: [Launch, Growth, Performance, Partnership]
+   true = included, false = not included, string = display text
+========================================= */
 
 export const monthlyTiers = [
   {
-    id: 'starter',
-    name: 'Starter',
-    tagline: 'For new brands finding their voice.',
-    posts: 8,
-    highlights: ['2 platforms, 2 reels, 4 stories', 'Basic Meta Ads', 'Basic analytics & strategy'],
+    id: 'launch',
+    name: 'Launch',
+    tagline: 'Kickstart Your Online Presence.',
+    price: 12000,
+    currency: 'BDT',
+    period: 'month',
+    featured: false,
+    highlights: [
+      '7 static designs, 3 dynamic content',
+      '2 social media platforms',
+      'Basic content calendar & community moderation',
+    ],
   },
   {
     id: 'growth',
     name: 'Growth',
-    tagline: 'For brands ready to grow consistently.',
-    posts: 12,
+    tagline: 'Grow Engagement & Reach.',
+    price: 25000,
+    currency: 'BDT',
+    period: 'month',
     featured: true,
-    highlights: ['4 reels, 8 stories, 2 carousels', 'Meta Ads, basic SEO & Pixel / CAPI', 'Analytics & strategy included'],
+    highlights: [
+      '14 static designs, 4 video edits, 2 stories',
+      'Up to 3 platforms',
+      'Managed Meta Ads & monthly content planning',
+    ],
   },
   {
-    id: 'scale',
-    name: 'Scale',
-    tagline: 'For teams running multi-channel growth.',
-    posts: 16,
-    highlights: ['3 platforms, 8 reels, 12 stories', 'Meta + Google Ads, full SEO & Pixel / CAPI', 'Advanced reporting & account manager'],
+    id: 'performance',
+    name: 'Performance',
+    tagline: 'Maximize Leads & Conversions.',
+    price: null,
+    priceLabel: 'Get a Quote',
+    currency: 'BDT',
+    period: 'month',
+    featured: false,
+    highlights: [
+      '16 static designs, 8 video edits, 12 stories',
+      'All major channels',
+      'Advanced campaigns, SEO & detailed reporting',
+    ],
   },
   {
-    id: 'premium',
-    name: 'Premium',
-    tagline: 'A dedicated, full-service partnership.',
-    posts: 20,
-    highlights: ['4+ platforms, 12 reels, 16 stories', 'Meta, Google & TikTok Ads', 'Dedicated account manager'],
+    id: 'partnership',
+    name: 'Partnership',
+    tagline: 'Scale with Strategic Partnership.',
+    price: null,
+    priceLabel: 'Request a Proposal',
+    currency: 'BDT',
+    period: 'month',
+    featured: false,
+    highlights: [
+      '20 static designs, 12 video edits, 16 stories',
+      'Agreed channels',
+      'Priority support & brand development',
+    ],
   },
 ];
 
-// values order: [Starter, Growth, Scale, Premium]
+
+/* =========================================
+   Feature Comparison
+========================================= */
+
 export const featureGroups = [
   {
-    label: 'Content',
+    label: 'Content & Creative',
     rows: [
-      { label: 'Platforms', values: ['2', '2', '3', '4+'] },
-      { label: 'Static posts', values: ['8', '12', '16', '20'] },
-      { label: 'Reels', values: ['2', '4', '8', '12'] },
-      { label: 'Stories', values: ['4', '8', '12', '16'] },
-      { label: 'Carousel posts', values: [false, '2', '4', '6'] },
+      { label: 'Static designs', values: ['6', '8', '12', '15'] },
+      { label: 'Carousel posts', values: [false, '2', '4', '5'] },
+      { label: 'Story designs', values: ['2', '4', '6', '10'] },
+      { label: 'Dynamic', values: ['2', '4', '6', '10'] },
+      {
+        label: 'Caption & copywriting',
+        values: ['Basic', true, 'Campaign + SEO', 'Campaign + SEO'],
+      },
     ],
   },
+
   {
-    label: 'Ads & Growth',
+    label: 'Social Media Management',
     rows: [
-      { label: 'Meta Ads', values: ['Basic', true, true, true] },
+      {
+        label: 'Platform management',
+        values: ['2', 'Up to 2', 'Agreed channels', 'All major channels'],
+      },
+      {
+        label: 'Content calendar',
+        values: ['Basic', 'Monthly', 'Campaign-led', 'Integrated'],
+      },
+      {
+        label: 'Scheduling & publishing',
+        values: [false, true, true, true],
+      },
+      {
+        label: 'Community management',
+        values: [false, 'Basic', 'Regular', 'Priority'],
+      },
+    ],
+  },
+
+  {
+    label: 'PAID ADVERTISING',
+    rows: [
+      { label: 'Meta Ads', values: [false, 'Managed', 'Advanced', 'Priority'] },
       { label: 'Google Ads', values: [false, false, true, true] },
-      { label: 'TikTok Ads', values: [false, false, false, true] },
-      { label: 'SEO', values: [false, 'Basic', true, true] },
-      { label: 'Pixel / CAPI setup', values: [false, 'Basic', true, true] },
+      { label: 'TikTok Ads', values: [false, false, true, true] },
+      {
+        label: 'Campaign optimization',
+        values: [false, 'Managed', 'Advanced', 'Priority'],
+      },
     ],
   },
+
   {
-    label: 'Support',
+    label: 'SEO & DIGITAL GROWTH',
     rows: [
-      { label: 'Analytics & reporting', values: ['Basic', true, 'Advanced', 'Advanced'] },
-      { label: 'Strategy & planning', values: ['Basic', true, true, true] },
-      { label: 'Account manager', values: [false, false, true, 'Dedicated'] },
+      { label: 'SEO', values: [false, 'Basic', 'Managed', 'Priority'] },
+      { label: 'Keyword research', values: [false, false, true, true] },
+      {
+        label: 'Website / landing page review',
+        values: [false, 'Managed', 'Advanced', 'Priority'],
+      },
+      {
+        label: 'Conversion tracking',
+        values: [false, 'Managed', 'Advanced', 'Priority'],
+      },
     ],
   },
+
   {
-    label: 'Billing',
-    rows: [{ label: 'Ad spend', values: ['Extra', 'Extra', 'Extra', 'Extra'] }],
+    label: 'BRAND & STRATEGY',
+    rows: [
+      {
+        label: 'Brand support',
+        values: [
+          false,
+          'Creative direction',
+          'Campaign branding',
+          'Brand development',
+        ],
+      },
+      {
+        label: 'Strategy & planning',
+        values: ['Basic', 'Monthly', 'Advanced', 'Integrated'],
+      },
+      {
+        label: 'Audience research',
+        values: ['Basic', 'Regular', 'Advanced', 'Integrated'],
+      },
+    ],
+  },
+
+  {
+    label: 'ANALYTICS & SUPPORT',
+    rows: [
+      {
+        label: 'Analytics & reporting',
+        values: [false, 'Monthly', 'Advanced', 'Integrated'],
+      },
+      {
+        label: 'Strategy review',
+        values: [
+          'Monthly',
+          'Monthly',
+          'Monthly + quarterly planning',
+          'Monthly + quarterly planning',
+        ],
+      },
+      {
+        label: 'Account coordination',
+        values: ['Shared', 'Shared', 'Assigned coordination', 'Dedicated'],
+      },
+    ],
+  },
+
+  {
+    label: '',
+    rows: [
+      {
+        label: '',
+        values: [
+          'Get a Quote',
+          'Get a Quote',
+          'Get a Quote',
+          'Request a Proposal',
+        ],
+      },
+    ],
   },
 ];
 
-export const adSpendNote = 'Ad spend is not included in the plan price. Billing: monthly, in advance.';
 
-// One-time / project based packages (ager data theke)
+/* =========================================
+   CTA Links
+========================================= */
+
+export const planLinks = {
+  'Get a Quote': '/contact',
+  'Request a Proposal': '/contact',
+};
+
+
+/* =========================================
+   One-Time Project Packages
+========================================= */
+
 export const projectPackages = [
   {
     id: 'content-creation',
@@ -118,3 +260,19 @@ export const projectPackages = [
     ],
   },
 ];
+
+
+/* =========================================
+   Pricing Notes
+========================================= */
+
+export const pricingNote =
+  'Pricing is billed monthly. Performance and Partnership packages are custom-quoted.';
+
+
+/* =========================================
+   Advertising Spend Note
+========================================= */
+
+export const adSpendNote =
+  'Advertising spend is separate from the monthly service fee.';

@@ -2,11 +2,11 @@
    useGlassSurfaces tagged with data-swp-glass, so the Hero and everything else are untouched.
    Tune the look with these numbers: */
 :root {
-  --swp-light-section: .0;  /* white tint over the video behind light sections   */
-  --swp-light-card: .0;     /* white tint on light cards (keeps dark text readable) */
-  --swp-dark-section: .0;
-  --swp-dark-card: .20;
-  --swp-blur: 0px;
+  --swp-light-section: .90;  /* white tint over the video behind light sections   */
+  --swp-light-card: .50;     /* white tint on light cards (keeps dark text readable) */
+  --swp-dark-section: .40;
+  --swp-dark-card: .50;
+  --swp-blur: 10px;
 }
 @media (max-width: 768px) { :root { --swp-blur: 4px; } }
 

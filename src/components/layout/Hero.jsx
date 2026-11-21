@@ -37,14 +37,14 @@ export default function Hero() {
                 <Button to="/services" variant="primary" size="lg">
                   <span>Explore Our Services</span>
                 </Button>
-                <Button
-                  to="/portfolio"
+                {/* <Button
+                  to="/about"
                   className="!bg-transparent !text-orange-600 !border-orange-600 hover:!bg-orange-600 hover:!text-white"
                   variant="secondary"
                   size="lg"
                 >
-                  <span>View Our Work</span>
-                </Button>
+                  <span>About Us</span>
+                </Button> */}
               </div>
               <HeroStats />
             </div>

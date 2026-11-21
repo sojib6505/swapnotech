@@ -58,7 +58,7 @@ export default function HeroPerson() {
         lg (1024-1279): hide (headline er upor jeno na pore)
         xl (1280+): tomar ager desktop value ekdom same
       */
-      className="pointer-events-none absolute -bottom-3 left-[40%] h-[420px] w-[300px] -translate-x-1/2 sm:h-[500px] sm:w-[360px] md:h-[540px] md:w-[400px] lg:hidden xl:bottom-0 xl:left-[56%] xl:block xl:h-[170%] xl:w-[clamp(400px,38vw,700px)]"
+      className="pointer-events-none absolute -bottom-1 left-[50%] h-[480px] w-[350px] -translate-x-1/2 sm:h-[500px] sm:w-[360px] md:h-[540px] md:w-[400px] lg:hidden xl:bottom-0 xl:left-[56%] xl:block xl:h-[170%] xl:w-[clamp(400px,38vw,700px)]"
       style={{ zIndex: -5 }}
     >
       <style>{`

@@ -21,6 +21,7 @@ import HomeProjectPackagesSection from "../components/ui/HomeProjectPackagesSect
 import SiteBackground from "../components/background/SiteBackground";
 import useGlassSurfaces from "../components/background/UseGlassSurfaces";
 import "../components/background/homeGlass.css";
+import ComparePlans from "../components/layout/ComparePlans";
 
 export default function HomePage() {
   const pageRef = useRef(null);
@@ -53,7 +54,7 @@ export default function HomePage() {
   return (
     <>
       
-      <div ref={pageRef} className="relative isolate">
+      <div ref={pageRef}  className="relative isolate">
         <style>{`
         /* ── Scroll-reveal ── */
         .reveal-section {
@@ -212,7 +213,7 @@ export default function HomePage() {
               <span className="text-xs font-mono font-bold tracking-wider text-orange-800 uppercase block mb-3 ">
                 WHAT WE DO
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950">
+              <h2 className="text-3xl  uppercase sm:text-4xl font-extrabold text-zinc-950">
                 The right support, at the right stage.
               </h2>
             </div>
@@ -222,10 +223,10 @@ export default function HomePage() {
               <div className="stagger-card reveal-section group service-card p-8 rounded-xl border border-zinc-200/80 bg-white flex flex-col justify-between">
                 <span className="card-num">01</span>
                 <div>
-                  <h3 className="text-xl font-bold text-zinc-950 mb-3 group-hover:text-orange-600 transition-colors">
+                  <h3 className="text-xl uppercase font-bold text-zinc-950 mb-3 group-hover:text-orange-600 transition-colors">
                     Design & branding
                   </h3>
-                  <p className="text-sm text-white leading-relaxed mb-6">
+                  <p className="text-sm text-black leading-relaxed mb-6">
                     Visual foundations and creative assets for a consistent
                     presence.
                   </p>
@@ -245,10 +246,10 @@ export default function HomePage() {
               <div className="stagger-card reveal-section group service-card p-8 rounded-xl border border-zinc-200/80 bg-white flex flex-col justify-between">
                 <span className="card-num">02</span>
                 <div>
-                  <h3 className="text-xl font-bold text-zinc-950 mb-3 group-hover:text-orange-600 transition-colors">
+                  <h3 className="text-xl uppercase font-bold text-zinc-950 mb-3 group-hover:text-orange-600 transition-colors">
                     Web & software
                   </h3>
-                  <p className="text-sm text-white  leading-relaxed mb-6">
+                  <p className="text-sm text-black  leading-relaxed mb-6">
                     Digital experiences shaped around your business needs.
                   </p>
                 </div>
@@ -267,10 +268,10 @@ export default function HomePage() {
               <div className="stagger-card reveal-section group service-card p-8 rounded-xl border border-zinc-200/80 bg-white flex flex-col justify-between">
                 <span className="card-num">03</span>
                 <div>
-                  <h3 className="text-xl font-bold text-zinc-950 mb-3 group-hover:text-orange-600 transition-colors">
+                  <h3 className="text-xl uppercase font-bold text-zinc-950 mb-3 group-hover:text-orange-600 transition-colors">
                     Content & marketing
                   </h3>
-                  <p className="text-sm text-white  leading-relaxed mb-6">
+                  <p className="text-sm text-black  leading-relaxed mb-6">
                     Content and campaigns with a clear purpose.
                   </p>
                 </div>
@@ -290,92 +291,13 @@ export default function HomePage() {
         <GrowthArchitecture />
 
         {/* 3. SELECTED WORK */}
-        <PortfolioPreview />
+        {/* <PortfolioPreview /> */}
         <GoalMatcher />
         <HomeProjectPackagesSection />
         {/* 4. WAYS TO WORK TOGETHER */}
 
         {/* 5. FROM THE BLOG */}
-        <section
-          className="py-20 sm:py-28 border-b border-zinc-100 reveal-section"
-          style={{ background: "#fffbf7" }}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12">
-              <span className="text-xs font-mono font-semibold tracking-wider text-orange-600 uppercase block mb-3">
-                FROM THE BLOG
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950">
-                Ideas worth exploring.
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Article 1 */}
-              <div className="stagger-card reveal-section blog-card p-7 rounded-xl bg-white border border-zinc-200/80 shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded blog-badge text-xs font-mono mb-4">
-                    Strategy
-                  </span>
-                  <h3 className="text-lg font-bold text-zinc-950 mb-3 leading-snug">
-                    Planning a clearer digital presence
-                  </h3>
-                </div>
-                <div className="pt-4">
-                  <Link
-                    to="/blog"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 hover:text-orange-600 transition-colors"
-                  >
-                    <span>Read article</span>
-                    <span className="text-orange-600">→</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Article 2 */}
-              <div className="stagger-card reveal-section blog-card p-7 rounded-xl bg-white border border-zinc-200/80 shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded blog-badge text-xs font-mono mb-4">
-                    Design
-                  </span>
-                  <h3 className="text-lg font-bold text-zinc-950 mb-3 leading-snug">
-                    Making a visual system more consistent
-                  </h3>
-                </div>
-                <div className="pt-4">
-                  <Link
-                    to="/blog"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 hover:text-orange-600 transition-colors"
-                  >
-                    <span>Browse articles</span>
-                    <span className="text-orange-600">→</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Article 3 */}
-              <div className="stagger-card reveal-section blog-card p-7 rounded-xl bg-white border border-zinc-200/80 shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded blog-badge text-xs font-mono mb-4">
-                    Web
-                  </span>
-                  <h3 className="text-lg font-bold text-zinc-950 mb-3 leading-snug">
-                    Questions to ask before a website project
-                  </h3>
-                </div>
-                <div className="pt-4">
-                  <Link
-                    to="/blog"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 hover:text-orange-600 transition-colors"
-                  >
-                    <span>Browse articles</span>
-                    <span className="text-orange-600">→</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+       
 
         {/* 6. ABOUT SWAPNO TECH */}
         <section
@@ -422,7 +344,7 @@ export default function HomePage() {
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 leading-tight">
                   Built for businesses in motion.
                 </h2>
-                <p className="text-lg sm:text-xl text-white/50 leading-relaxed font-normal">
+                <p className="text-lg sm:text-xl text-gray-700 leading-relaxed font-normal">
                   Swapno Tech brings creative and technology thinking together
                   to help entrepreneurs, startups, F-commerce businesses and
                   growing teams build their presence and move forward.
@@ -433,8 +355,8 @@ export default function HomePage() {
         </section>
 
         {/* 6. TESTIMONIALS */}
-        <Testimonials />
-        <HomePackagesSection />
+        {/* <Testimonials /> */}
+        <ComparePlans/>
         {/* 7. PRE-FOOTER CTA BANNER */}
         <PreFooterCTA />
          <SiteBackground />

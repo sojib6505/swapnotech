@@ -39,7 +39,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <IntroExperience/>
+      {/* <IntroExperience/> */}
+      <FloatingContact />
       <CustomCursor/>
       <ChatNudge brandName="Swapno Tech" />
       <div className="min-h-screen flex flex-col bg-white text-zinc-900">
@@ -49,7 +50,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/packages" element={<PackagesPage />} />
-            <Route path="/portfolio" element={<PortfolioPage />} />
+            {/* <Route path="/portfolio" element={<PortfolioPage />} /> */}
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/about" element={<About />} />

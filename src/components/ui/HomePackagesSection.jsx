@@ -22,26 +22,26 @@ function HomePackageCard({ tier }) {
         </span>
       )}
 
-      <h3 className="break-words text-[11px] font-bold leading-tight sm:text-base">
+      <h3 className="break-words text-slate-800 text-[11px] font-bold leading-tight sm:text-base">
         {tier.name}
       </h3>
 
       <p
         className={`mt-1 text-[9px] leading-tight sm:text-xs ${
-          featured ? "text-zinc-400" : "text-zinc-500"
+          featured ? "text-zinc-800" : "text-zinc-500"
         }`}
       >
         {tier.tagline}
       </p>
 
       <div className="mt-3 flex flex-col sm:mt-5 sm:flex-row sm:items-baseline sm:gap-2">
-        <span className="text-2xl font-bold tracking-tight sm:text-4xl">
+        <span className="text-2xl text-black font-bold tracking-tight sm:text-4xl">
           {tier.posts}
         </span>
 
         <span
           className={`text-[9px] leading-tight sm:text-xs ${
-            featured ? "text-zinc-400" : "text-zinc-500"
+            featured ? "text-zinc-700" : "text-zinc-700"
           }`}
         >
           Posts / Month

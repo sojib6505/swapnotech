@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from "react";
 const statsData = [
   {
     id: 1,
-    value: 100,
+    value: 37,
     suffix: "+",
     label: "Happy Clients",
   },
   {
     id: 2,
-    value: 150,
+    value: 250,
     suffix: "+",
     label: "Projects Delivered",
   },

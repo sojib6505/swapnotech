@@ -11,7 +11,7 @@ export const NAV_CONFIG = {
   // Products is a MAIN navbar item (placed right after Services). Added only if companyData.navLinks has no products link.
   productsLink: { path: '/products', label: 'Products' },
   // Added to the navbar only if companyData.navLinks has no portfolio/work link already.
-  extraLinks: [{ path: '/portfolio', label: 'Portfolio' }],
+  // extraLinks: [{ path: '/portfolio', label: 'Portfolio' }],
   // Where a service item in the dropdown goes. Change if ServicesPage reads a query param (e.g. `/services?category=${item.id}`).
   serviceHref: () => '/services',
   products: [

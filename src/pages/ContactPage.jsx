@@ -7,6 +7,7 @@ import { monthlyTiers, featureGroups, adSpendNote, projectPackages } from '../da
 import PortfolioShowcase from '../components/project-inquiry/PortfolioShowcase';
 import ServiceCustomizationForm from '../components/project-inquiry/ServiceCustomizationForm';
 import Testimonials from '../components/ui/Testimonials';
+import ClientLogos from '../components/ui/ClientLogos';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
@@ -373,21 +374,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {selectedPackage && (
-        <section className="contact-warm-bg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <PortfolioShowcase
-              pkg={selectedPackage}
-              compact
-              onNext={() =>
-                document
-                  .getElementById('package-inquiry-form')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              }
-            />
-          </div>
-        </section>
-      )}
+      
 
       {/* FORM & INFO */}
       <section
@@ -617,7 +604,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-      {selectedPackage && <Testimonials />}
+      <ClientLogos/>
     </div>
   );
 }

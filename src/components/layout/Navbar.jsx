@@ -20,10 +20,10 @@ function shouldPlayIntro() {
 // Link er path ba label e keyword mile gele message ashbe, na mile kichu dekhabe na (jemon Home)
 const NAV_HINTS = [
   { match: "service", text: "Design, tech & marketing under one roof" },
-  { match: "product", text: "Hosting, landing pages & SwapnoAI" },
+  // { match: "product", text: "Hosting, landing pages & SwapnoAI" },
   { match: "package", text: "Monthly plans & one-time projects" },
   { match: "work", text: "A look at what we've built" },
-  { match: "portfolio", text: "A look at what we've built" },
+  // { match: "portfolio", text: "A look at what we've built" },
   { match: "about", text: "Meet the team behind the work" },
   { match: "contact", text: "Tell us what you\u2019re planning" },
 ];
@@ -45,23 +45,23 @@ const PRODUCT_ICONS = {
   globe:
     "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z",
 };
-function ProductIcon({ name }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={PRODUCT_ICONS[name] || PRODUCT_ICONS.globe} />
-    </svg>
-  );
-}
+// function ProductIcon({ name }) {
+//   return (
+//     <svg
+//       viewBox="0 0 24 24"
+//       width="18"
+//       height="18"
+//       fill="none"
+//       stroke="currentColor"
+//       strokeWidth="1.8"
+//       strokeLinecap="round"
+//       strokeLinejoin="round"
+//       aria-hidden="true"
+//     >
+//       <path d={PRODUCT_ICONS[name] || PRODUCT_ICONS.globe} />
+//     </svg>
+//   );
+// }
 
 // Mobile icon bar glyphs (one per nav item)
 const GLYPHS = {
@@ -70,8 +70,9 @@ const GLYPHS = {
   products: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
   packages: "M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5",
   blog: "M5 4.5A1.5 1.5 0 016.5 3H19v16H6.5A1.5 1.5 0 005 20.5zM5 20.5V4.5M9 7.5h6M9 11h6",
-  portfolio: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  // portfolio: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   contact: "M4 6h16v12H4zM4 7l8 6 8-6",
+about: "M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3M8 11a3 3 0 100-6 3 3 0 000 6zM2 20v-1a6 6 0 0112 0v1M16 14a5 5 0 015 5v1",
   other: "M12 8a4 4 0 100 8 4 4 0 000-8z",
 };
 function glyphKind(link) {
@@ -81,8 +82,9 @@ function glyphKind(link) {
   if (k.includes("product")) return "products";
   if (k.includes("package")) return "packages";
   if (k.includes("blog")) return "blog";
-  if (k.includes("portfolio") || k.includes("work")) return "portfolio";
+  // if (k.includes("portfolio") || k.includes("work")) return "portfolio";
   if (k.includes("contact")) return "contact";
+  if (k.includes("about")) return "about";
   return "other";
 }
 function Glyph({ kind }) {
@@ -103,49 +105,49 @@ function Glyph({ kind }) {
   );
 }
 
-function ProductLink({ p, index, open }) {
-  const inner = (
-    <>
-      <span className="nav-ico">
-        <ProductIcon name={p.icon} />
-      </span>
-      <span className="nav-prod-text">
-        <span className="nav-prod-name">
-          {p.label}
-          {p.external && <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />}
-        </span>
-        <span className="nav-prod-desc">{p.desc}</span>
-      </span>
-    </>
-  );
-  const style = { "--i": index };
-  if (p.external) {
-    return (
-      <a
-        href={p.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        role="menuitem"
-        tabIndex={open ? 0 : -1}
-        className="nav-item nav-prod"
-        style={style}
-      >
-        {inner}
-      </a>
-    );
-  }
-  return (
-    <NavLink
-      to={p.to}
-      role="menuitem"
-      tabIndex={open ? 0 : -1}
-      className="nav-item nav-prod"
-      style={style}
-    >
-      {inner}
-    </NavLink>
-  );
-}
+// function ProductLink({ p, index, open }) {
+//   const inner = (
+//     <>
+//       <span className="nav-ico">
+//         <ProductIcon name={p.icon} />
+//       </span>
+//       <span className="nav-prod-text">
+//         <span className="nav-prod-name">
+//           {p.label}
+//           {p.external && <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />}
+//         </span>
+//         <span className="nav-prod-desc">{p.desc}</span>
+//       </span>
+//     </>
+//   );
+//   const style = { "--i": index };
+//   if (p.external) {
+//     return (
+//       <a
+//         href={p.href}
+//         target="_blank"
+//         rel="noopener noreferrer"
+//         role="menuitem"
+//         tabIndex={open ? 0 : -1}
+//         className="nav-item nav-prod"
+//         style={style}
+//       >
+//         {inner}
+//       </a>
+//     );
+//   }
+//   return (
+//     <NavLink
+//       to={p.to}
+//       role="menuitem"
+//       tabIndex={open ? 0 : -1}
+//       className="nav-item nav-prod"
+//       style={style}
+//     >
+//       {inner}
+//     </NavLink>
+//   );
+// }
 
 /* ---------------- Desktop: a nav link with a dropdown panel (used for Services and Products) ---------------- */
 function DropMenu({ link, children }) {
@@ -229,44 +231,44 @@ function DropMenu({ link, children }) {
 }
 
 /* ---------------- Sign-in icon ---------------- */
-function SignInButton({ className = "" }) {
-  const [note, setNote] = useState(false);
-  const t = useRef(0);
-  useEffect(() => () => clearTimeout(t.current), []);
-  const base = `nav-icon-btn ${className}`;
-  if (NAV_CONFIG.signInPath) {
-    return (
-      <NavLink
-        to={NAV_CONFIG.signInPath}
-        className={base}
-        aria-label="Sign in"
-        title="Sign in"
-      >
-        <User className="h-[18px] w-[18px]" />
-      </NavLink>
-    );
-  }
-  return (
-    <span className="relative">
-      <button
-        type="button"
-        className={base}
-        aria-label="Sign in"
-        title="Sign in"
-        onClick={() => {
-          setNote(true);
-          clearTimeout(t.current);
-          t.current = setTimeout(() => setNote(false), 2200);
-        }}
-      >
-        <User className="h-[18px] w-[18px]" />
-      </button>
-      <span className={`nav-note ${note ? "is-on" : ""}`} role="status">
-        {note ? "Sign in is coming soon" : ""}
-      </span>
-    </span>
-  );
-}
+// function SignInButton({ className = "" }) {
+//   const [note, setNote] = useState(false);
+//   const t = useRef(0);
+//   useEffect(() => () => clearTimeout(t.current), []);
+//   const base = `nav-icon-btn ${className}`;
+//   if (NAV_CONFIG.signInPath) {
+//     return (
+//       <NavLink
+//         to={NAV_CONFIG.signInPath}
+//         className={base}
+//         aria-label="Sign in"
+//         title="Sign in"
+//       >
+//         <User className="h-[18px] w-[18px]" />
+//       </NavLink>
+//     );
+//   }
+//   return (
+//     <span className="relative">
+//       <button
+//         type="button"
+//         className={base}
+//         aria-label="Sign in"
+//         title="Sign in"
+//         onClick={() => {
+//           setNote(true);
+//           clearTimeout(t.current);
+//           t.current = setTimeout(() => setNote(false), 2200);
+//         }}
+//       >
+//         <User className="h-[18px] w-[18px]" />
+//       </button>
+//       <span className={`nav-note ${note ? "is-on" : ""}`} role="status">
+//         {note ? "Sign in is coming soon" : ""}
+//       </span>
+//     </span>
+//   );
+// }
 
 export default function Navbar() {
   // Shudhu prothom render e decide hoy; pore state bodlay na, tai re-render e animation abar cholbe na
@@ -279,20 +281,20 @@ export default function Navbar() {
   const links = useMemo(() => {
     const out = [...companyData.navLinks];
     // Products = main navbar item, right after Services
-    if (!out.some(isProductsLink)) {
-      const at = out.findIndex(isServicesLink);
-      if (at >= 0) out.splice(at + 1, 0, NAV_CONFIG.productsLink);
-      else out.push(NAV_CONFIG.productsLink);
-    }
-    NAV_CONFIG.extraLinks.forEach((extra) => {
-      const has =
-        out.some((l) => /portfolio|work/i.test(keyOf(l))) &&
-        /portfolio/i.test(extra.path);
-      if (has || out.some((l) => l.path === extra.path)) return;
-      const contactAt = out.findIndex((l) => /contact/i.test(keyOf(l)));
-      if (contactAt >= 0) out.splice(contactAt, 0, extra);
-      else out.push(extra);
-    });
+    // if (!out.some(isProductsLink)) {
+    //   const at = out.findIndex(isServicesLink);
+    //   if (at >= 0) out.splice(at + 1, 0, NAV_CONFIG.productsLink);
+    //   else out.push(NAV_CONFIG.productsLink);
+    // }
+    // NAV_CONFIG.extraLinks.forEach((extra) => {
+    //   const has =
+    //     out.some((l) => /portfolio|work/i.test(keyOf(l))) &&
+    //     /portfolio/i.test(extra.path);
+    //   if (has || out.some((l) => l.path === extra.path)) return;
+    //   const contactAt = out.findIndex((l) => /contact/i.test(keyOf(l)));
+    //   if (contactAt >= 0) out.splice(contactAt, 0, extra);
+    //   else out.push(extra);
+    // });
     return out;
   }, []);
 
@@ -350,8 +352,8 @@ export default function Navbar() {
             --ease: cubic-bezier(.22,.9,.3,1);
             --nav-h: 54px; --nav-w: 70rem;
             --logo: 32px; --brand: 1.15rem; --link-size: 14.5px; --link-gap: 1.5rem;
-            --hint-gap: 20px; --pad-l: 16px; --pad-r: 10px; --nav-radius: 0 0 22px 22px;
-            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            --hint-gap: 20px; --pad-l: 16px; --pad-r: 10px; --nav-radius: 22px;
+            position: fixed; top: 5px; left: 0; right: 0; z-index: 50;
             width: 100%;
             max-width: 100vw;
             overflow-x: clip;
@@ -937,18 +939,14 @@ export default function Navbar() {
             {/* Brand Logo (mobile e shudhu logo, brand naam shudhu desktop e) */}
             <NavLink
               to="/"
-              className="group flex shrink-0 items-center gap-2.5 font-bold tracking-tight text-white hover:opacity-90 transition-opacity"
+              className="group hidden  md:flex shrink-0 items-center gap-2.5 font-bold tracking-tight text-white hover:opacity-90 transition-opacity"
             >
               <img
                 src={logo}
                 className="nav-logo group-hover:scale-105 group-hover:-rotate-6"
                 alt="Swapno Tech Logo"
               />
-              <span
-                className={`nav-brand hidden lg:inline ${playIntro ? "brand-intro" : ""}`}
-              >
-                Swapno Tech
-              </span>
+             
             </NavLink>
 
             {/* Mobile: icon-only navigation */}
@@ -1020,17 +1018,17 @@ export default function Navbar() {
                     </DropMenu>
                   );
                 }
-                if (isProductsLink(link)) {
-                  return (
-                    <DropMenu key={link.path} link={link}>
-                      {(open) =>
-                        NAV_CONFIG.products.map((p, i) => (
-                          <ProductLink key={p.id} p={p} index={i} open={open} />
-                        ))
-                      }
-                    </DropMenu>
-                  );
-                }
+                // if (isProductsLink(link)) {
+                //   return (
+                //     <DropMenu key={link.path} link={link}>
+                //       {(open) =>
+                //         NAV_CONFIG.products.map((p, i) => (
+                //           <ProductLink key={p.id} p={p} index={i} open={open} />
+                //         ))
+                //       }
+                //     </DropMenu>
+                //   );
+                // }
                 const hint = getNavHint(link);
                 return (
                   <NavLink
@@ -1053,10 +1051,10 @@ export default function Navbar() {
             </nav>
 
             <div className="flex shrink-0 items-center gap-2">
-              <SignInButton />
+              {/* <SignInButton /> */}
               <NavLink
                 to={NAV_CONFIG.ctaPath}
-                className="hidden xl:inline-flex h-9 items-center gap-1.5 rounded-lg bg-orange-600 px-4 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(234,88,12,.7)] transition-colors hover:bg-orange-500"
+                className="hidden  xl:inline-flex h-9 items-center gap-1.5 rounded-lg bg-orange-600 px-4 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(234,88,12,.7)] transition-colors hover:bg-orange-500"
               >
                 <span>{NAV_CONFIG.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
