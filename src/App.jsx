@@ -24,7 +24,6 @@ import SwapnoAIPage from './pages/SwapnoAIPage';
 import FloatingContact from './components/ui/Floatingcontact';
 import ChatNudge from './components/ui/Chatnudge';
 import CustomCursor from './components/ui/Customcursor';
-import IntroExperience from './components/intro/IntroExperience';
 import About from './pages/About';
 
 // Helper to scroll to top on page navigation
