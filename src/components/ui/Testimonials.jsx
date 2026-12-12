@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { TESTIMONIALS } from '../../data/Testimonials';
-import TestimonialSelector from './TestimonialSelector';
+import TestimonialSelector from './Testimonialselector';
 import TestimonialContent from '../ui/TestimonialDetail';
 
 export default function Testimonials() {
@@ -60,7 +60,7 @@ export default function Testimonials() {
         </div>
 
         {/* Client selector (controls the content below) */}
-        <TestimonialSelector
+        <Testimonialselector
           items={TESTIMONIALS}
           activeId={active.id}
           onSelect={setActiveId}
