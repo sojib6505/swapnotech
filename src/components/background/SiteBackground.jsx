@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import './siteBackground.css';
+import "./SiteBackground.css";
 
 // Same video the reference uses (replace with a self-hosted copy for production).
 export const BG_VIDEO_URL =
