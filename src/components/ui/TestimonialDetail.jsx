@@ -1,6 +1,6 @@
 import React from 'react';
 import { Quote } from 'lucide-react';
-import TestimonialMedia, { SafeImage } from './TestimonialMedia';
+import TestimonialMedia, { SafeImage } from './Testimonialmedia';
 
 export default function TestimonialDetail({ item }) {
   return (
@@ -11,7 +11,7 @@ export default function TestimonialDetail({ item }) {
 
         {/* Left: media (image, logo or video) */}
         <div className="relative aspect-[4/3] md:col-span-6 md:aspect-auto md:min-h-[400px] lg:col-span-5">
-          <TestimonialMedia item={item} />
+          <Testimonialmedia item={item} />
         </div>
 
         {/* Right: review */}
