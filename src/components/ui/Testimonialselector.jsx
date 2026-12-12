@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { SafeImage, getInitials } from './TestimonialMedia';
+import { SafeImage, getInitials } from './Testimonialmedia';
 
 const listVariants = {
   hidden: {},
