@@ -23,7 +23,7 @@ const NAV_HINTS = [
   // { match: "product", text: "Hosting, landing pages & SwapnoAI" },
   { match: "package", text: "Monthly plans & one-time projects" },
   { match: "work", text: "A look at what we've built" },
-  // { match: "portfolio", text: "A look at what we've built" },
+  { match: "portfolio", text: "A look at what we've built" },
   { match: "about", text: "Meet the team behind the work" },
   { match: "contact", text: "Tell us what you\u2019re planning" },
 ];
@@ -70,7 +70,7 @@ const GLYPHS = {
   products: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
   packages: "M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5",
   blog: "M5 4.5A1.5 1.5 0 016.5 3H19v16H6.5A1.5 1.5 0 005 20.5zM5 20.5V4.5M9 7.5h6M9 11h6",
-  // portfolio: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  portfolio: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   contact: "M4 6h16v12H4zM4 7l8 6 8-6",
 about: "M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3M8 11a3 3 0 100-6 3 3 0 000 6zM2 20v-1a6 6 0 0112 0v1M16 14a5 5 0 015 5v1",
   other: "M12 8a4 4 0 100 8 4 4 0 000-8z",
@@ -82,7 +82,7 @@ function glyphKind(link) {
   if (k.includes("product")) return "products";
   if (k.includes("package")) return "packages";
   if (k.includes("blog")) return "blog";
-  // if (k.includes("portfolio") || k.includes("work")) return "portfolio";
+  if (k.includes("portfolio") || k.includes("work")) return "portfolio";
   if (k.includes("contact")) return "contact";
   if (k.includes("about")) return "about";
   return "other";
@@ -280,21 +280,10 @@ export default function Navbar() {
   const serviceItems = useMemo(() => getServiceMenuItems(), []);
   const links = useMemo(() => {
     const out = [...companyData.navLinks];
-    // Products = main navbar item, right after Services
-    // if (!out.some(isProductsLink)) {
-    //   const at = out.findIndex(isServicesLink);
-    //   if (at >= 0) out.splice(at + 1, 0, NAV_CONFIG.productsLink);
-    //   else out.push(NAV_CONFIG.productsLink);
-    // }
-    // NAV_CONFIG.extraLinks.forEach((extra) => {
-    //   const has =
-    //     out.some((l) => /portfolio|work/i.test(keyOf(l))) &&
-    //     /portfolio/i.test(extra.path);
-    //   if (has || out.some((l) => l.path === extra.path)) return;
-    //   const contactAt = out.findIndex((l) => /contact/i.test(keyOf(l)));
-    //   if (contactAt >= 0) out.splice(contactAt, 0, extra);
-    //   else out.push(extra);
-    // });
+    // Add Portfolio link
+    if (!out.some((l) => /portfolio/i.test(keyOf(l)))) {
+      out.push({ label: "Portfolio", path: "/portfolio" });
+    }
     return out;
   }, []);
 
@@ -1054,7 +1043,7 @@ export default function Navbar() {
               {/* <SignInButton /> */}
               <NavLink
                 to={NAV_CONFIG.ctaPath}
-                className="hidden  xl:inline-flex h-9 items-center gap-1.5 rounded-lg bg-orange-600 px-4 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(234,88,12,.7)] transition-colors hover:bg-orange-500"
+                className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-lg bg-orange-600 px-4 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(234,88,12,.7)] transition-colors hover:bg-orange-500"
               >
                 <span>{NAV_CONFIG.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />

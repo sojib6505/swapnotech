@@ -534,7 +534,7 @@ export default function PackagesPage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-center px-4 pb-10 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+        <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-center px-4 pb-10 pt-12 sm:px-6 sm:pt-24 lg:px-8">
 
           <h1 className=" uppercase max-w-5xl text-center  font-extrabold  text-3xl md:text-4xl ">
             Plans built around your <span className="font-italic text-orange-700">growth.</span>

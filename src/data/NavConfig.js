@@ -6,8 +6,8 @@ export const SWAPNO_TECH_URL = import.meta.env.VITE_SWAPNO_TECH_URL || '/'; // "
 export const NAV_CONFIG = {
   ctaLabel: 'Start an Inquiry',
   ctaPath: '/contact',
-  // Sign-in icon: set to a route (e.g. '/signin') once that page exists. While null it shows a small "coming soon" note.
-  signInPath: null,
+  // Sign-in route. Once the login page exists, set this to '/login'.
+  signInPath: '/login',
   // Products is a MAIN navbar item (placed right after Services). Added only if companyData.navLinks has no products link.
   productsLink: { path: '/products', label: 'Products' },
   // Added to the navbar only if companyData.navLinks has no portfolio/work link already.

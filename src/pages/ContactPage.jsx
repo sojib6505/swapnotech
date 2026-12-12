@@ -337,7 +337,7 @@ export default function ContactPage() {
       `}</style>
 
       {/* HERO */}
-      <section className="relative bg-[#0A0A0A] text-white pt-16 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+      <section className="relative bg-[#0A0A0A] text-white pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
         {/* Dot grid overlay */}
         <div className="contact-dot-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
 
