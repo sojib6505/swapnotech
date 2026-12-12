@@ -20,7 +20,7 @@ import HomePackagesSection from "../components/ui/HomePackagesSection";
 import HomeProjectPackagesSection from "../components/ui/HomeProjectPackagesSection";
 import SiteBackground from "../components/background/SiteBackground";
 import useGlassSurfaces from "../components/background/UseGlassSurfaces";
-import "../components/background/homeGlass.css";
+import "../components/background/HomeGlass.css";
 import ComparePlans from "../components/layout/ComparePlans";
 
 export default function HomePage() {
