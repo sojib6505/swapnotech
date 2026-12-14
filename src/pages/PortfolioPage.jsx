@@ -1189,10 +1189,6 @@ export default function PortfolioPage() {
           transition={{ duration: 0.45 }}
           className="max-w-3xl"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-orange">
-            <Sparkles className="h-3.5 w-3.5" />
-            Selected Work
-          </span>
 
           <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl lg:text-6xl">
             Digital products &amp; brands built to{' '}
